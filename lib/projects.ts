@@ -27,6 +27,21 @@ export type Project = {
 
 const projectsData = [
   {
+    slug: "referral-sistem-amarta",
+    title: "Referral Sistem PT Amarta",
+    category: "Web App",
+    tags: ["Next.js", "Dashboard", "Referral", "Analytics"],
+    description:
+      "Platform referral interaktif PT Amarta Pura Nusantara untuk menghubungkan penjualan, jaringan referral, komisi, dan insight manajemen.",
+    content:
+      "Referral Sistem PT Amarta menghadirkan pengalaman digital terpadu bagi jaringan distribusi: pemantauan pesanan, referral, komisi, dan ringkasan operasional dalam satu dashboard yang mudah digunakan.",
+    featured: true,
+    order: 1,
+    imageCount: 1,
+    imageExtension: "png",
+    demoUrl: "https://amarta-demo.omniadigital.id/"
+  },
+  {
     slug: "omnia",
     title: "Omnia",
     category: "Enterprise & SaaS",
@@ -36,7 +51,7 @@ const projectsData = [
     content:
       "Omnia menawarkan solusi Enterprise Resource Planning komprehensif yang menghubungkan berbagai aspek operasional bisnis. Platform ini dirancang fleksibel untuk mendukung sektor F&B, kesehatan, hingga ritel dalam satu ekosistem digital yang modern dan skalabel.",
     featured: true,
-    order: 1.5,
+    order: 3,
     imageCount: 32,
     imageExtension: "png",
     caseStudy: {
@@ -109,7 +124,7 @@ const projectsData = [
     content:
       "Hostoo adalah platform deployment hosting yang memudahkan pembuatan environment PHP, otomasi manajemen server, dan billing dalam satu dashboard.",
     featured: true,
-    order: 1,
+    order: 8,
     imageCount: 8,
     imageExtension: "png",
     caseStudy: {
@@ -183,7 +198,7 @@ const projectsData = [
     content:
       "SkyFlow fokus pada pengalaman deployment yang cepat dengan fitur project management, build logs, dan konfigurasi environment statis.",
     featured: true,
-    order: 2,
+    order: 9,
     imageCount: 13,
     imageExtension: "png",
     caseStudy: {
@@ -257,7 +272,7 @@ const projectsData = [
     content:
       "Sistem ini menampilkan data sensor secara visual agar pengelolaan lingkungan budidaya jamur lebih stabil dan efisien.",
     featured: true,
-    order: 3,
+    order: 14,
     imageCount: 3,
     imageExtension: "png"
   },
@@ -271,7 +286,7 @@ const projectsData = [
     content:
       "Posify dirancang untuk alur transaksi yang cepat dari katalog produk, checkout, sampai status pesanan.",
     featured: true,
-    order: 4,
+    order: 18,
     imageCount: 1,
     imageExtension: "png"
   },
@@ -285,7 +300,7 @@ const projectsData = [
     content:
       "Platform terpusat untuk mengelola kegiatan mahasiswa, layanan akademik, dan informasi kampus secara digital.",
     featured: false,
-    order: 5,
+    order: 2,
     imageCount: 5,
     imageExtension: "png",
     demoUrl: "https://portal-kemahasiswaan.vercel.app/"
@@ -300,7 +315,7 @@ const projectsData = [
     content:
       "Aplikasi ini menampilkan indikator perangkat, alarm, dan ringkasan operasional untuk kebutuhan maintenance.",
     featured: false,
-    order: 6,
+    order: 19,
     imageCount: 12,
     imageExtension: "jpg"
   },
@@ -314,7 +329,7 @@ const projectsData = [
     content:
       "SIAGA (Sistem Informasi Apotek Mitra Galuh) adalah aplikasi berbasis web yang mengelola siklus operasional apotek mulai dari pencatatan stok obat, transaksi pembelian dari supplier, penjualan ke pelanggan, hingga laporan keuangan harian.",
     featured: false,
-    order: 7,
+    order: 21,
     imageCount: 4,
     imageExtension: "jpg"
   },
@@ -328,7 +343,7 @@ const projectsData = [
     content:
       "Swiftyle menyatukan manajemen produk, pengalaman belanja mobile, wishlist, checkout, dan pembayaran.",
     featured: false,
-    order: 8,
+    order: 20,
     imageCount: 16,
     imageExtension: "jpg",
     figmaUrl: "https://www.figma.com/design/BqRYR2fpzqzDh8tqJneLsz/Swiftyle-Ionic?node-id=0-1&t=AeFwEZV9TwSimrv5-1"
@@ -343,7 +358,7 @@ const projectsData = [
     content:
       "Echolytics memberikan insight sentimen positif, netral, dan negatif untuk monitoring persepsi publik.",
     featured: false,
-    order: 9,
+    order: 16,
     imageCount: 6,
     imageExtension: "png"
   },
@@ -357,7 +372,7 @@ const projectsData = [
     content:
       "Aplikasi ini membantu kontrol stok masuk, label tracking, dan validasi data inventaris.",
     featured: false,
-    order: 10,
+    order: 17,
     imageCount: 2,
     imageExtension: "png"
   },
@@ -371,22 +386,8 @@ const projectsData = [
     content:
       "Certisend mempercepat proses distribusi sertifikat digital secara batch ke penerima yang tepat.",
     featured: false,
-    order: 11,
+    order: 10,
     imageCount: 2,
-    imageExtension: "png"
-  },
-  {
-    slug: "aurora",
-    title: "Aurora",
-    category: "Creative",
-    tags: ["React.js", "Canvas", "Drawing"],
-    description:
-      "Aplikasi sketchpad berbasis web dengan fokus pada pengalaman visual dan interaksi kreatif.",
-    content:
-      "Aurora menawarkan UI bertema futuristik, layer management, dan kontrol brush untuk eksplorasi desain.",
-    featured: false,
-    order: 12,
-    imageCount: 6,
     imageExtension: "png"
   },
   {
@@ -413,7 +414,7 @@ const projectsData = [
     content:
       "Modul audit ini memudahkan pencatatan temuan, penilaian vendor, dan pelacakan tindak lanjut.",
     featured: false,
-    order: 14,
+    order: 12,
     imageCount: 3,
     imageExtension: "png"
   },
@@ -427,7 +428,7 @@ const projectsData = [
     content:
       "Website desa ini menggabungkan profil wilayah, peta interaktif, artikel, dan katalog layanan publik.",
     featured: false,
-    order: 15,
+    order: 11,
     imageCount: 12,
     imageExtension: "png"
   },
@@ -441,7 +442,7 @@ const projectsData = [
     content:
       "PopSkills adalah rancangan aplikasi edukasi yang menggabungkan metode pembelajaran berbasis course dengan sistem gamifikasi untuk meningkatkan engagement pengguna.",
     featured: true,
-    order: 16,
+    order: 15,
     imageCount: 72,
     imageExtension: "png",
     figmaUrl: "https://www.figma.com/design/nQ0ubQWEP6cRWtYtXnVExb/PopSkills?node-id=0-1&t=EkmcZsuo5FvxYQDE-1"
@@ -456,7 +457,7 @@ const projectsData = [
     content:
       "Quantum HTR merupakan proyek penelitian yang menerapkan model deep learning untuk mendeteksi, mensegmentasi, dan mengenali karakter tulisan tangan Hangeul pada format kertas Wongoji, lengkap dengan evaluasi Character Error Rate (CER).",
     featured: true,
-    order: 17,
+    order: 7,
     imageCount: 8,
     imageExtension: "jpeg"
   },
@@ -470,7 +471,7 @@ const projectsData = [
     content:
       "Proyek ini adalah sebuah civilization engine eksperimental di mana agen-agen LLM berinteraksi dalam sebuah simulasi dunia, membentuk sistem peradilan otonom, dan berevolusi.",
     featured: true,
-    order: 18,
+    order: 6,
     imageCount: 9,
     imageExtension: "jpeg"
   },
@@ -484,7 +485,7 @@ const projectsData = [
     content:
       "Proyek ini melibatkan pengembangan website company profile yang komprehensif untuk PT Baruna Teknik Globalindo, menampilkan katalog lengkap produk pompa industri, motor listrik, dan layanan engineering mereka.",
     featured: false,
-    order: 19,
+    order: 5,
     imageCount: 11,
     imageExtension: "jpeg"
   },
@@ -498,7 +499,7 @@ const projectsData = [
     content:
       "ERP Klinik Permata Adinda menggabungkan website publik klinik kandungan dan kebidanan dengan admin panel operasional untuk manajemen konten, pengguna, cabang, audit aktivitas, serta pengaturan sistem.",
     featured: true,
-    order: 20,
+    order: 4,
     imageCount: 19,
     imageExtension: "png",
     githubUrl: "https://github.com/fajrijuanda/klinik-permata-adinda"
@@ -524,8 +525,6 @@ const enrichedContentBySlug: Partial<Record<Project["slug"], string>> = {
     "Green Cold Products adalah sistem inventaris berbasis QR code untuk mempermudah pelabelan dan pelacakan barang fisik. Setiap pergerakan stok tercatat secara digital sehingga proses stock opname, validasi item, dan audit data menjadi lebih cepat dan akurat.",
   certisend:
     "Certisend mengotomasi pengiriman sertifikat digital secara massal dari data peserta berbasis Excel. Proses pembuatan file, personalisasi nama, dan distribusi email dilakukan dalam batch sehingga pekerjaan administrasi acara dapat diselesaikan jauh lebih efisien.",
-  aurora:
-    "Aurora merupakan aplikasi sketchpad web interaktif untuk kebutuhan eksplorasi desain cepat. Pengguna dapat menggambar dengan berbagai pengaturan brush, mengelola layer, dan mengekspor hasil karya tanpa perlu instalasi software desktop.",
   "cbi-portal-supplier":
     "Portal Supplier CBI mendigitalisasi proses administrasi vendor agar data supplier, dokumen pendukung, dan status verifikasi dapat dikelola dalam satu sistem. Solusi ini membantu tim procurement menjaga kepatuhan dokumen sekaligus mempercepat proses evaluasi vendor.",
   "cbi-audit-vendor":
@@ -1021,59 +1020,6 @@ const caseStudiesBySlug: Partial<Record<Project["slug"], NonNullable<Project["ca
       "Menghemat waktu distribusi sertifikat untuk peserta dalam jumlah besar.",
       "Mengurangi human error pada proses personalisasi dokumen.",
       "Meningkatkan akuntabilitas melalui tracking status pengiriman."
-    ]
-  },
-  aurora: {
-    hook:
-      "Aurora menawarkan ruang gambar digital berbasis web yang ringan namun ekspresif, cocok untuk eksplorasi ide visual cepat tanpa ketergantungan pada aplikasi desktop.",
-    featureCards: [
-      {
-        icon: "CANV",
-        title: "Interactive Canvas Workspace",
-        tone: "dev",
-        description:
-          "Canvas responsif memfasilitasi proses menggambar langsung di browser dengan pengalaman interaksi yang natural."
-      },
-      {
-        icon: "LAYR",
-        title: "Layer Management",
-        tone: "workflow",
-        description:
-          "Pengguna dapat menata objek pada beberapa layer untuk menjaga proses editing lebih rapi dan mudah dikontrol."
-      },
-      {
-        icon: "BRSH",
-        title: "Brush & Tool Controls",
-        tone: "workflow",
-        description:
-          "Pengaturan ukuran, opacity, dan jenis kuas membantu pengguna menyesuaikan gaya ilustrasi sesuai kebutuhan."
-      },
-      {
-        icon: "EXP",
-        title: "Export Ready Output",
-        tone: "devops",
-        description:
-          "Hasil gambar dapat diekspor untuk dipakai pada presentasi, media sosial, atau kebutuhan prototyping desain."
-      },
-      {
-        icon: "UX",
-        title: "Creative User Experience",
-        tone: "data",
-        description:
-          "Desain antarmuka menekankan fokus kerja visual dengan navigasi sederhana agar pengguna cepat masuk ke alur kreatif."
-      }
-    ],
-    journey: [
-      "User membuka workspace dan mulai menggambar pada canvas.",
-      "Layer serta pengaturan kuas disesuaikan sesuai kebutuhan ilustrasi.",
-      "Proses revisi dilakukan dengan kombinasi tool editing yang tersedia.",
-      "Hasil akhir diekspor ke format gambar yang diinginkan.",
-      "File dapat digunakan untuk kebutuhan desain atau dokumentasi ide."
-    ],
-    outcomes: [
-      "Memudahkan eksplorasi ide visual langsung dari browser.",
-      "Meningkatkan produktivitas sketsa cepat tanpa instalasi software tambahan.",
-      "Memberikan alur kreatif yang ringan untuk desainer maupun non-desainer."
     ]
   },
   "cbi-portal-supplier": {
@@ -1612,13 +1558,6 @@ const extraFeatureCardBySlug: Partial<Record<Project["slug"], FeatureCard>> = {
     tone: "workflow",
     description:
       "Mekanisme validasi hasil kirim dan retry terarah membantu memastikan sertifikat sampai ke penerima yang tepat."
-  },
-  aurora: {
-    icon: "🎨",
-    title: "Creative Preset Library",
-    tone: "dev",
-    description:
-      "Preset kuas dan gaya visual mempercepat eksplorasi desain tanpa harus setup ulang konfigurasi setiap sesi."
   },
   "cbi-portal-supplier": {
     icon: "🏢",

@@ -61,6 +61,25 @@ export default async function ProjectDetailPage({ params }: ProjectPageParams) {
             </span>
           ))}
         </div>
+        {project.demoUrl || project.githubUrl || project.figmaUrl ? (
+          <div className="hero-cta" style={{ marginTop: 14 }}>
+            {project.demoUrl ? (
+              <a className="btn btn-primary" href={project.demoUrl} rel="noreferrer" target="_blank">
+                Lihat Demo
+              </a>
+            ) : null}
+            {project.githubUrl ? (
+              <a className="btn btn-ghost" href={project.githubUrl} rel="noreferrer" target="_blank">
+                GitHub
+              </a>
+            ) : null}
+            {project.figmaUrl ? (
+              <a className="btn btn-ghost" href={project.figmaUrl} rel="noreferrer" target="_blank">
+                Lihat Desain
+              </a>
+            ) : null}
+          </div>
+        ) : null}
       </div>
 
       <div className="container section" style={{ paddingTop: 0 }}>

@@ -406,7 +406,29 @@ h4 {
   display: flex;
   flex-wrap: wrap;
   gap: 10px;
+  margin-bottom: 12px;
+}
+
+.project-sort {
+  display: flex;
+  align-items: center;
+  gap: 10px;
   margin-bottom: 20px;
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+.project-sort select {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--glass-bg);
+  color: var(--text);
+  padding: 8px 10px;
+}
+
+.project-sort option {
+  background: #131a2d;
+  color: #ffffff;
 }
 
 .filter-btn {
@@ -991,6 +1013,11 @@ h4 {
 }
 
 @media (max-width: 768px) {
+  .project-sort {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
   .projects-grid,
   .case-study-grid,
   .case-two-col {
