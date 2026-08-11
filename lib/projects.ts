@@ -108,11 +108,12 @@ const projectsData = [
     description:
       "Sistem SaaS all-in-one untuk berbagai industri dengan fitur POS terintegrasi, HRIS, manajemen inventaris, dan analitik data.",
     content:
-      "Omnia menawarkan solusi Enterprise Resource Planning komprehensif yang menghubungkan berbagai aspek operasional bisnis. Platform ini dirancang fleksibel untuk mendukung sektor F&B, kesehatan, hingga ritel dalam satu ekosistem digital yang modern dan skalabel.",
+      "Omnia adalah digital operating system multi-industri yang memadukan website produk, katalog solusi, dan business portal dalam satu ekosistem. Portalnya memberi akses ke industri dan sub-industri, aplikasi operasional, pengaturan akses, serta workspace seperti F&B untuk menghubungkan POS, inventaris, penjualan, HRIS, dan analitik sesuai kebutuhan bisnis. Struktur modular ini membuat Omnia dapat berkembang dari kebutuhan awal hingga operasi lintas cabang dengan kontrol role-based yang konsisten.",
     featured: true,
     order: 3,
     imageCount: 32,
     imageExtension: "png",
+    demoUrl: "https://omniadigital.id/",
     caseStudy: {
       hook:
         "Omnia dirancang sebagai platform ERP end-to-end yang menyederhanakan kompleksitas bisnis modern. Dengan menggabungkan manajemen penjualan, sumber daya manusia, dan operasional dalam satu antarmuka, Omnia memberikan pengalaman pengguna yang seamless untuk berbagai skala usaha.",
