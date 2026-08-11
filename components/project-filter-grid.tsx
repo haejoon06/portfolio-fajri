@@ -46,15 +46,27 @@ export function ProjectFilterGrid() {
       </div>
 
       <div className="project-sort">
-        <label htmlFor="project-sort">Urutkan proyek</label>
-        <select
-          id="project-sort"
-          onChange={(event) => setSortOrder(event.target.value as SortOrder)}
-          value={sortOrder}
-        >
-          <option value="newest">Terbaru dibuat</option>
-          <option value="oldest">Terlama dibuat</option>
-        </select>
+        <span id="project-sort-label">Urutkan proyek</span>
+        <div aria-labelledby="project-sort-label" className="sort-options" role="radiogroup">
+          <button
+            aria-checked={sortOrder === "newest"}
+            className={`sort-btn ${sortOrder === "newest" ? "active" : ""}`}
+            onClick={() => setSortOrder("newest")}
+            role="radio"
+            type="button"
+          >
+            Terbaru dibuat
+          </button>
+          <button
+            aria-checked={sortOrder === "oldest"}
+            className={`sort-btn ${sortOrder === "oldest" ? "active" : ""}`}
+            onClick={() => setSortOrder("oldest")}
+            role="radio"
+            type="button"
+          >
+            Terlama dibuat
+          </button>
+        </div>
       </div>
 
       <div className="projects-grid">
