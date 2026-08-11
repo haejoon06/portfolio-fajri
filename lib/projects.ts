@@ -34,12 +34,71 @@ const projectsData = [
     description:
       "Platform referral interaktif PT Amarta Pura Nusantara untuk menghubungkan penjualan, jaringan referral, komisi, dan insight manajemen.",
     content:
-      "Referral Sistem PT Amarta menghadirkan pengalaman digital terpadu bagi jaringan distribusi: pemantauan pesanan, referral, komisi, dan ringkasan operasional dalam satu dashboard yang mudah digunakan.",
+      "Referral Sistem PT Amarta adalah prototype ekosistem penjualan herbal yang menghubungkan katalog produk, jaringan mitra, pesanan, dan komisi dalam satu pengalaman digital yang konsisten. Dari sisi pelanggan, katalog menyajikan produk aktif, stok, keranjang, dan checkout QRIS simulasi. Di sisi operasional, tim administrator dapat memantau pertumbuhan penjualan, validasi pembayaran, status pesanan, referral, payout, produk, laporan, serta pengaturan pengguna sesuai peran aksesnya.",
     featured: true,
     order: 1,
-    imageCount: 1,
+    imageCount: 6,
     imageExtension: "png",
-    demoUrl: "https://amarta-demo.omniadigital.id/"
+    demoUrl: "https://amarta-demo.omniadigital.id/",
+    caseStudy: {
+      hook:
+        "Amarta menyatukan tiga perspektif penting—pelanggan, mitra referral, dan tim operasional—agar perjalanan dari katalog sampai komisi dapat dipantau dalam satu identitas produk yang utuh.",
+      featureCards: [
+        {
+          icon: "🛍️",
+          title: "Katalog Produk & Checkout",
+          tone: "workflow",
+          description:
+            "Katalog menampilkan empat produk aktif, harga, stok, keranjang, dan alur checkout QRIS yang aman untuk dipakai sebagai simulasi demo."
+        },
+        {
+          icon: "🔗",
+          title: "Referral yang Terukur",
+          tone: "data",
+          description:
+            "Setiap mitra memiliki tautan referral aktif, attribution window, metrik klik, pesanan valid, serta komisi yang dapat dipantau dari portal pribadi."
+        },
+        {
+          icon: "📈",
+          title: "Dashboard Eksekutif",
+          tone: "data",
+          description:
+            "Ringkasan omzet, pesanan terbayar, referral aktif, komisi eligible, dan pertumbuhan penjualan membantu tim membaca kondisi bisnis dengan cepat."
+        },
+        {
+          icon: "🧾",
+          title: "Manajemen Pesanan",
+          tone: "workflow",
+          description:
+            "Admin dapat melihat daftar pesanan lintas kanal, memfilter status pembayaran, memvalidasi transaksi, serta menindaklanjuti proses pengiriman."
+        },
+        {
+          icon: "👥",
+          title: "Akses Berbasis Peran",
+          tone: "dev",
+          description:
+            "Demo menyediakan peran Owner, Administrator, dan Sales Admin dengan hak akses berbeda untuk menggambarkan kontrol operasional yang jelas."
+        },
+        {
+          icon: "⚙️",
+          title: "Kontrol Operasional",
+          tone: "devops",
+          description:
+            "Area admin mencakup katalog, referral, komisi dan payout, laporan, audit log, pengguna, serta pengaturan agar tim dapat bekerja dari satu workspace."
+        }
+      ],
+      journey: [
+        "Pelanggan membuka katalog, memilih produk aktif, lalu menyusun keranjang belanja.",
+        "Checkout menggunakan alur QRIS simulasi dan pesanan masuk ke daftar operasional.",
+        "Referral yang mengarahkan transaksi dicatat pada portal mitra untuk memantau klik, pesanan, target, dan komisi.",
+        "Administrator memvalidasi pembayaran, memantau payout, stok, dan ringkasan performa dari dashboard."
+      ],
+      outcomes: [
+        "Menyatukan pengalaman pembelian, referral, dan administrasi dalam satu sistem yang konsisten.",
+        "Meningkatkan visibilitas performa mitra melalui metrik referral dan status komisi yang mudah dibaca.",
+        "Mempercepat pengambilan keputusan operasional dengan dashboard, pesanan, dan kontrol role-based."
+      ]
+    }
   },
   {
     slug: "omnia",
