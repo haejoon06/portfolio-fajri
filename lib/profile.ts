@@ -95,10 +95,10 @@ export const teamMembers: TeamMember[] = [
 export const education = [
   {
     institution: "Universitas Buana Perjuangan Karawang",
-    program: "S1 Teknik Informatika",
-    period: "2022 - 2026",
+    program: "S1 Teknik Informatika (GPA 3.94)",
+    period: "Sep 2022 - May 2026",
     description:
-      "Lulusan Teknik Informatika dengan fokus pada software engineering, hybrid quantum-classical computing, computer vision, dan cloud deployment."
+      "Lulusan Teknik Informatika dengan IPK 3.94, fokus pada software engineering, hybrid quantum-classical computing, computer vision, dan cloud deployment."
   },
   {
     institution: "SMAN 1 Karawang",
@@ -110,18 +110,25 @@ export const education = [
 
 export const experiences = [
   {
+    company: "Klinik Permata Adinda",
+    role: "Full Stack Developer (Remote / Flexible)",
+    period: "May 2026 - Present",
+    summary:
+      "Mengembangkan dan memelihara sistem ERP klinik multi-cabang (registrasi pasien, rekam medis, farmasi, POS/kasir, keuangan, HRD, marketing, audit log, dan pelaporan)."
+  },
+  {
     company: "PT. Century Batteries Indonesia",
-    role: "Internship - IT Support & Development",
+    role: "Web Developer Intern",
     period: "Feb 2025 - Aug 2025",
     summary:
-      "Menangani support infrastruktur IT internal, debugging aplikasi web, dan dokumentasi aset teknis."
+      "Membangun CBI Supplier Portal dan CBI Vendor Audit Portal berbasis CodeIgniter 4 dan SQL Server."
   },
   {
     company: "MariBelajar (MSIB Batch 7)",
     role: "Data Analyst & AI Engineer",
     period: "Sep 2024 - Dec 2024",
     summary:
-      "Membangun Echolytics untuk analisis sentimen, data processing, dan visualisasi insight."
+      "Membangun Echolytics untuk analisis sentimen berbasis RoBERTa NLP, crawling, dan visualisasi insight."
   }
 ];
 

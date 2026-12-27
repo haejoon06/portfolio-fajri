@@ -72,6 +72,9 @@ export default function HomePage() {
               <Link className="btn btn-ghost" href="#publications">
                 Publikasi Ilmiah
               </Link>
+              <Link className="btn btn-ghost" href="/cv">
+                Web CV
+              </Link>
               <Link className="btn btn-ghost" href="#contact">
                 Hubungi Saya
               </Link>
