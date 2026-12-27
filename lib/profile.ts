@@ -1,12 +1,69 @@
+export interface AcademicProfileLink {
+  id: "orcid" | "scholar" | "github-research" | "github" | "linkedin";
+  label: string;
+  shortLabel: string;
+  url: string;
+  handle?: string;
+}
+
+export const academicProfiles: AcademicProfileLink[] = [
+  {
+    id: "orcid",
+    label: "ORCID (0009-0007-8894-0265)",
+    shortLabel: "ORCID",
+    url: "https://orcid.org/0009-0007-8894-0265",
+    handle: "0009-0007-8894-0265"
+  },
+  {
+    id: "scholar",
+    label: "Google Scholar",
+    shortLabel: "Google Scholar",
+    url: "https://scholar.google.com/citations?user=t_3EfiUAAAAJ&hl=id"
+  },
+  {
+    id: "github-research",
+    label: "GitHub Research (@haejoon06)",
+    shortLabel: "GitHub Research",
+    url: "https://github.com/haejoon06",
+    handle: "@haejoon06"
+  },
+  {
+    id: "github",
+    label: "GitHub Dev (@fajrijuanda)",
+    shortLabel: "GitHub",
+    url: "https://github.com/fajrijuanda",
+    handle: "@fajrijuanda"
+  },
+  {
+    id: "linkedin",
+    label: "LinkedIn",
+    shortLabel: "LinkedIn",
+    url: "https://linkedin.com/in/fajri-yanuar-shiddiq-juanda-3054502b8"
+  }
+];
+
 export const profile = {
-  name: "Portfolio",
-  role: "Full Stack Developer",
+  name: "Fajri Yanuar Shiddiq Juanda",
+  brandShort: "Fajri Yanuar",
+  role: "Full Stack & Mobile Developer • AI & Quantum ML Researcher",
+  siteUrl: "https://portfolio-fajri.vercel.app",
+  affiliation: "Universitas Buana Perjuangan Karawang",
   summary:
-    "Saya membangun portfolio ini dengan fokus di software engineering, dari UI modern sampai sistem web yang terukur.",
+    "Full Stack & Mobile Developer sekaligus peneliti AI & Quantum Machine Learning — merancang aplikasi web/mobile siap produksi serta meneliti Hybrid Quantum-Classical Computing dan Computer Vision.",
+  researchInterests: [
+    "Quantum Machine Learning",
+    "Hybrid Quantum-Classical Computing",
+    "Computer Vision",
+    "Software Engineering"
+  ],
+  academicProfiles,
   contact: {
     email: "fajriyanuar1@gmail.com",
     whatsapp: "https://wa.me/6285217861296",
     github: "https://github.com/fajrijuanda",
+    githubResearch: "https://github.com/haejoon06",
+    orcid: "https://orcid.org/0009-0007-8894-0265",
+    scholar: "https://scholar.google.com/citations?user=t_3EfiUAAAAJ&hl=id",
     linkedin: "https://linkedin.com/in/fajri-yanuar-shiddiq-juanda-3054502b8"
   }
 };
@@ -16,15 +73,21 @@ export type TeamMember = {
   role: string;
   linkedin: string;
   github?: string;
+  githubResearch?: string;
+  orcid?: string;
+  scholar?: string;
   photo: string;
 };
 
 export const teamMembers: TeamMember[] = [
   {
     name: "Fajri Yanuar Shiddiq Juanda",
-    role: "Full Stack Developer & Mobile Developer",
+    role: "Full Stack & Mobile Developer • AI & Quantum ML Researcher",
     linkedin: "https://linkedin.com/in/fajri-yanuar-shiddiq-juanda-3054502b8",
     github: "https://github.com/fajrijuanda",
+    githubResearch: "https://github.com/haejoon06",
+    orcid: "https://orcid.org/0009-0007-8894-0265",
+    scholar: "https://scholar.google.com/citations?user=t_3EfiUAAAAJ&hl=id",
     photo: "/images/profile-fajri.png"
   }
 ];
@@ -33,8 +96,9 @@ export const education = [
   {
     institution: "Universitas Buana Perjuangan Karawang",
     program: "S1 Teknik Informatika",
-    period: "2022 - Sekarang",
-    description: "Fokus pada software engineering, cloud deployment, dan integrasi AI/IoT."
+    period: "2022 - 2026",
+    description:
+      "Lulusan Teknik Informatika dengan fokus pada software engineering, hybrid quantum-classical computing, computer vision, dan cloud deployment."
   },
   {
     institution: "SMAN 1 Karawang",
@@ -76,6 +140,10 @@ export const skills = {
   ],
   devops: [],
   data: [
+    "Python (PyTorch & PennyLane)",
+    "Quantum Machine Learning",
+    "Computer Vision (YOLO)",
+    "Ensemble & Tabular ML",
     "SQL",
     "NoSQL"
   ],

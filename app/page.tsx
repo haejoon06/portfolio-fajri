@@ -1,8 +1,10 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ProjectFilterGrid } from "@/components/project-filter-grid";
+import { PublicationsSection } from "@/components/publications-section";
 import { featuredProjects, projects } from "@/lib/projects";
 import { profile, services, skills, teamMembers } from "@/lib/profile";
+import { latestPublications } from "@/lib/publications";
 
 export default function HomePage() {
   const skillBadges = [
@@ -11,9 +13,7 @@ export default function HomePage() {
     ...skills.data.map((label) => ({ label, tone: "data" })),
     ...skills.workflow.map((label) => ({ label, tone: "workflow" }))
   ];
-  const totalCategories = new Set(projects.map((project) => project.category)).size;
   const totalTechnologies = new Set(projects.flatMap((project) => project.tags)).size;
-  const coreTeamSize = teamMembers.length;
   const topProjectDomains = Object.entries(
     projects.reduce<Record<string, number>>((acc, project) => {
       acc[project.category] = (acc[project.category] ?? 0) + 1;
@@ -23,23 +23,54 @@ export default function HomePage() {
     .sort((a, b) => b[1] - a[1])
     .slice(0, 4);
 
+  const personJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    name: profile.name,
+    jobTitle: profile.role,
+    url: profile.siteUrl,
+    affiliation: {
+      "@type": "CollegeOrUniversity",
+      name: profile.affiliation
+    },
+    sameAs: profile.academicProfiles.map((item) => item.url),
+    knowsAbout: profile.researchInterests,
+    subjectOf: latestPublications.map((pub) => ({
+      "@type": "ScholarlyArticle",
+      headline: pub.title,
+      datePublished: pub.date,
+      isPartOf: {
+        "@type": "Periodical",
+        name: pub.venue
+      },
+      ...(pub.doi && pub.doiActive ? { sameAs: `https://doi.org/${pub.doi}` } : {})
+    }))
+  };
+
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(personJsonLd).replace(/</g, "\\u003c")
+        }}
+      />
+
       <section className="hero">
         <div className="container hero-grid">
           <div>
-            <span className="pill">Open to Work • Full Stack & Mobile Developer</span>
+            <span className="pill">{profile.role}</span>
             <h1>
               Bangun Produk Digital
-              <span className="gradient"> yang Cepat, Solid, dan Terukur.</span>
+              <span className="gradient"> &amp; Riset AI yang Terukur.</span>
             </h1>
-            <p>
-              Versi ini dibuat sepenuhnya statis di Next.js: tanpa koneksi database, tanpa API backend,
-              dengan data proyek lokal agar mudah dipindah, cepat di-load, dan siap deploy.
-            </p>
+            <p>{profile.summary}</p>
             <div className="hero-cta">
               <Link className="btn btn-primary" href="#projects">
                 Lihat Proyek
+              </Link>
+              <Link className="btn btn-ghost" href="#publications">
+                Publikasi Ilmiah
               </Link>
               <Link className="btn btn-ghost" href="#contact">
                 Hubungi Saya
@@ -54,14 +85,16 @@ export default function HomePage() {
             </div>
           </div>
           <div className="hero-card hero-info-card">
-            <h3>{profile.role}</h3>
+            <h3>{profile.name}</h3>
             <p>
-              Fokus utama saya ada di pengembangan aplikasi full-stack, mobile development,
-              dan cloud deployment yang siap dipakai untuk kebutuhan production.
+              Fokus saya menggabungkan rekayasa aplikasi full-stack &amp; mobile yang siap produksi
+              dengan riset terapan di bidang Hybrid Quantum-Classical Computing, Quantum Machine
+              Learning, dan Computer Vision.
             </p>
             <div className="badges">
-              <span className="badge">Web Development</span>
-              <span className="badge">Data Pipeline</span>
+              <span className="badge">Full-Stack &amp; Mobile</span>
+              <span className="badge">Quantum Machine Learning</span>
+              <span className="badge">Computer Vision</span>
               <span className="badge">Cloud Deployment</span>
             </div>
           </div>
@@ -73,7 +106,10 @@ export default function HomePage() {
           <article className="panel">
             <h2>Tentang Saya</h2>
             <p>
-              Saya berdedikasi untuk mengembangkan solusi digital berkualitas tinggi yang menggabungkan keahlian dalam full-stack development dan mobile development. Saya menangani proses end-to-end dari perencanaan hingga deployment, dengan fokus pada teknologi modern dan praktik terbaik dalam industri.
+              Saya berdedikasi untuk mengembangkan solusi digital berkualitas tinggi sekaligus
+              berkontribusi dalam riset ilmiah bidang AI, Computer Vision, dan Quantum Machine
+              Learning. Saya menangani proses end-to-end mulai dari perancangan arsitektur,
+              eksperimen model, implementasi aplikasi web/mobile, hingga deployment produksi.
             </p>
             <div className="team-members" style={{ marginTop: 24 }}>
               {teamMembers.map((member) => (
@@ -91,12 +127,27 @@ export default function HomePage() {
                     <h4>{member.name}</h4>
                     <p>{member.role}</p>
                     <div className="team-member-links">
-                      {member.github && (
-                        <a href={member.github} rel="noreferrer" target="_blank">
+                      {member.orcid ? (
+                        <a href={member.orcid} rel="noopener noreferrer" target="_blank">
+                          ORCID
+                        </a>
+                      ) : null}
+                      {member.scholar ? (
+                        <a href={member.scholar} rel="noopener noreferrer" target="_blank">
+                          Google Scholar
+                        </a>
+                      ) : null}
+                      {member.githubResearch ? (
+                        <a href={member.githubResearch} rel="noopener noreferrer" target="_blank">
+                          GitHub Research
+                        </a>
+                      ) : null}
+                      {member.github ? (
+                        <a href={member.github} rel="noopener noreferrer" target="_blank">
                           GitHub
                         </a>
-                      )}
-                      <a href={member.linkedin} rel="noreferrer" target="_blank">
+                      ) : null}
+                      <a href={member.linkedin} rel="noopener noreferrer" target="_blank">
                         LinkedIn
                       </a>
                     </div>
@@ -113,12 +164,12 @@ export default function HomePage() {
                 <p className="quick-stat-value">{projects.length}</p>
               </article>
               <article className="quick-stat-card">
-                <p className="quick-stat-label">Featured Project</p>
-                <p className="quick-stat-value">{featuredProjects.length}</p>
+                <p className="quick-stat-label">Publikasi Ilmiah</p>
+                <p className="quick-stat-value">{latestPublications.length}</p>
               </article>
               <article className="quick-stat-card">
-                <p className="quick-stat-label">Kategori Domain</p>
-                <p className="quick-stat-value">{totalCategories}</p>
+                <p className="quick-stat-label">Featured Project</p>
+                <p className="quick-stat-value">{featuredProjects.length}</p>
               </article>
               <article className="quick-stat-card">
                 <p className="quick-stat-label">Teknologi Digunakan</p>
@@ -127,9 +178,9 @@ export default function HomePage() {
             </div>
 
             <div className="quick-stats-summary">
-              <p>Fokus keahlian: Full Stack Developer & Mobile Developer.</p>
+              <p>Fokus keahlian: {profile.role}.</p>
               <p>Layanan aktif yang ditawarkan: {services.length} kategori.</p>
-              <p>Pendekatan kerja: end-to-end dari perencanaan, development, hingga deployment.</p>
+              <p>Pendekatan kerja: end-to-end dari riset, pengembangan, hingga deployment.</p>
             </div>
 
             <h3 style={{ marginTop: 14 }}>Top Domain Proyek</h3>
@@ -144,6 +195,8 @@ export default function HomePage() {
           </article>
         </div>
       </section>
+
+      <PublicationsSection />
 
       <section className="section" id="services">
         <div className="container">
@@ -175,7 +228,7 @@ export default function HomePage() {
           <div className="section-header">
             <div>
               <h2>Project Showcase</h2>
-              <p className="section-sub">Filter kategori jalan sepenuhnya di sisi client dengan data lokal.</p>
+              <p className="section-sub">Kumpulan proyek web, mobile, AI, dan sistem terapan yang telah dibangun.</p>
             </div>
           </div>
           <ProjectFilterGrid />
@@ -184,16 +237,28 @@ export default function HomePage() {
 
       <section className="section" id="contact">
         <div className="container panel">
-          <h2>Kontak</h2>
-          <p className="text-muted">Terbuka untuk kolaborasi freelance, proyek internal tim, atau konsultasi teknis.</p>
+          <h2>Kontak &amp; Profil Akademik</h2>
+          <p className="text-muted">
+            Terbuka untuk kolaborasi pengembangan perangkat lunak, proyek internal tim, konsultasi
+            teknis, maupun kolaborasi riset dan publikasi ilmiah.
+          </p>
           <div className="hero-cta">
-            <a className="btn btn-primary" href={profile.contact.whatsapp} rel="noreferrer" target="_blank">
+            <a className="btn btn-primary" href={profile.contact.whatsapp} rel="noopener noreferrer" target="_blank">
               Chat WhatsApp
             </a>
-            <a className="btn btn-ghost" href={profile.contact.github} rel="noreferrer" target="_blank">
+            <a className="btn btn-ghost" href={profile.contact.orcid} rel="noopener noreferrer" target="_blank">
+              ORCID
+            </a>
+            <a className="btn btn-ghost" href={profile.contact.scholar} rel="noopener noreferrer" target="_blank">
+              Google Scholar
+            </a>
+            <a className="btn btn-ghost" href={profile.contact.githubResearch} rel="noopener noreferrer" target="_blank">
+              GitHub Research
+            </a>
+            <a className="btn btn-ghost" href={profile.contact.github} rel="noopener noreferrer" target="_blank">
               GitHub
             </a>
-            <a className="btn btn-ghost" href={profile.contact.linkedin} rel="noreferrer" target="_blank">
+            <a className="btn btn-ghost" href={profile.contact.linkedin} rel="noopener noreferrer" target="_blank">
               LinkedIn
             </a>
           </div>

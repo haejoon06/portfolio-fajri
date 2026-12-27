@@ -16,9 +16,40 @@ const spaceGrotesk = Space_Grotesk({
 });
 
 export const metadata: Metadata = {
-  title: "Portfolio",
+  metadataBase: new URL("https://portfolio-fajri.vercel.app"),
+  title: {
+    default: "Fajri Yanuar Shiddiq Juanda — Full Stack Developer & Quantum ML Researcher",
+    template: "%s | Fajri Yanuar"
+  },
   description:
-    "Portfolio statis berbasis Next.js tanpa database untuk menampilkan proyek Full Stack, Cloud, Mobile, dan IoT."
+    "Portofolio & profil riset Fajri Yanuar Shiddiq Juanda: Full Stack & Mobile Developer serta peneliti AI & Quantum Machine Learning (Hybrid Quantum-Classical Computing, Computer Vision, dan rekayasa perangkat lunak).",
+  keywords: [
+    "Fajri Yanuar Shiddiq Juanda",
+    "Fajri Yanuar",
+    "Quantum Machine Learning",
+    "Hybrid Quantum-Classical Computing",
+    "Computer Vision",
+    "Full Stack Developer",
+    "ORCID",
+    "Google Scholar",
+    "Universitas Buana Perjuangan Karawang"
+  ],
+  authors: [{ name: "Fajri Yanuar Shiddiq Juanda", url: "https://orcid.org/0009-0007-8894-0265" }],
+  alternates: { canonical: "/" },
+  openGraph: {
+    type: "profile",
+    url: "https://portfolio-fajri.vercel.app",
+    title: "Fajri Yanuar Shiddiq Juanda — Full Stack Developer & Quantum ML Researcher",
+    description:
+      "Publikasi ilmiah, profil akademik ORCID & Google Scholar, serta portofolio proyek rekayasa perangkat lunak Full Stack, Mobile, dan AI.",
+    images: ["/images/profile-fajri.png"]
+  },
+  twitter: {
+    card: "summary",
+    title: "Fajri Yanuar Shiddiq Juanda — Developer & Quantum ML Researcher",
+    description:
+      "Publikasi ilmiah dan portofolio proyek Full Stack, Mobile, Computer Vision, serta Quantum Machine Learning."
+  }
 };
 
 export default function RootLayout({
