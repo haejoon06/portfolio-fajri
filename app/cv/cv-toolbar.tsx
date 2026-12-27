@@ -25,14 +25,14 @@ export function CvToolbar() {
           <a
             className="btn btn-primary cv-action-btn"
             download="CV_Fajri_Yanuar_Shiddiq_Juanda_2026.pdf"
-            href="/cv/CV_Fajri_Yanuar_Shiddiq_Juanda.pdf"
+            href="/downloads/CV_Fajri_Yanuar_Shiddiq_Juanda.pdf"
           >
             Download PDF
           </a>
           <a
             className="btn btn-ghost cv-action-btn"
             download="CV_Fajri_Yanuar_Shiddiq_Juanda_2026.docx"
-            href="/cv/CV_Fajri_Yanuar_Shiddiq_Juanda.docx"
+            href="/downloads/CV_Fajri_Yanuar_Shiddiq_Juanda.docx"
           >
             DOCX
           </a>
