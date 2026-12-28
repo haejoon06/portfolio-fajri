@@ -1,0 +1,36 @@
+name: Sync Publication Metrics
+
+on:
+  schedule:
+    - cron: "15 2 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Sync publication metrics snapshot
+        run: node scripts/sync-publication-metrics.mjs
+
+      - name: Commit updated snapshot if changed
+        run: |
+          if [ -n "$(git status --porcelain lib/publication-metrics.json)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add lib/publication-metrics.json
+            git commit -m "chore(metrics): update publication citation snapshot"
+            git push
+          else
+            echo "No publication metrics changes to commit."
+          fi

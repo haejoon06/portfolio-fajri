@@ -1339,6 +1339,83 @@ h4 {
   padding: 20px 0;
 }
 
+.pub-summary-bar {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.pub-summary-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 14px 16px;
+  border-radius: 14px;
+  border: 1px solid color-mix(in srgb, var(--border) 82%, transparent 18%);
+  background: var(--glass-bg);
+  backdrop-filter: blur(10px);
+}
+
+.pub-summary-value {
+  font-size: 1.35rem;
+  font-weight: 800;
+  line-height: 1.2;
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+}
+
+.pub-summary-label {
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.pub-summary-sub {
+  font-size: 0.76rem;
+  opacity: 0.88;
+}
+
+.pub-metrics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.pub-metric-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 0.76rem;
+  color: var(--muted);
+  background: var(--surface-soft);
+  border: 1px solid color-mix(in srgb, var(--border) 78%, transparent 22%);
+  font-variant-numeric: tabular-nums;
+}
+
+.pub-metric-chip strong {
+  color: var(--text);
+  font-weight: 700;
+}
+
+.pub-metric-chip--accent {
+  color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 12%, transparent 88%);
+  border-color: color-mix(in srgb, var(--accent) 32%, transparent 68%);
+}
+
+.pub-metric-chip--accent strong {
+  color: var(--accent);
+}
+
+.pub-metrics-note {
+  margin: 0;
+  font-size: 0.78rem;
+  line-height: 1.5;
+  color: var(--muted);
+  opacity: 0.88;
+}
+
 .pub-sr {
   position: absolute;
   width: 1px;
@@ -1355,6 +1432,10 @@ h4 {
 }
 
 @media (max-width: 768px) {
+  .pub-summary-bar {
+    grid-template-columns: 1fr;
+  }
+
   .pub-card {
     padding: 16px;
     border-radius: 16px;
@@ -1669,6 +1750,16 @@ h4 {
   font-variant-numeric: tabular-nums;
 }
 
+.cv-pub-web-metrics {
+  color: var(--muted);
+  font-size: 0.78rem;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--surface-soft);
+  border: 1px solid color-mix(in srgb, var(--border) 75%, transparent 25%);
+  font-variant-numeric: tabular-nums;
+}
+
 .cv-pub-links a,
 .cv-case-link {
   color: color-mix(in srgb, var(--secondary) 82%, var(--text) 18%);
@@ -1768,6 +1859,7 @@ h4 {
   .site-footer,
   .loading-screen,
   .cv-toolbar,
+  .cv-pub-web-metrics,
   .no-print {
     display: none !important;
   }

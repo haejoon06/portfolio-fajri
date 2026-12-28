@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { cvData, cvPublications } from "@/lib/cv-data";
 import { CvCollapsible } from "./cv-collapsible";
+import { CvPublicationsList } from "./cv-publications-list";
 import { CvToolbar } from "./cv-toolbar";
 
 export const metadata: Metadata = {
@@ -10,25 +11,6 @@ export const metadata: Metadata = {
     "Web CV & ATS Resume Fajri Yanuar Shiddiq Juanda — Full Stack Developer, AI & Quantum ML Researcher, Publikasi Ilmiah 2026, Proyek, Pendidikan, dan Sertifikasi.",
   alternates: { canonical: "/cv" }
 };
-
-function formatPublicationDate(isoDate: string): string {
-  const [year, month] = isoDate.split("-");
-  const months: Record<string, string> = {
-    "01": "Jan",
-    "02": "Feb",
-    "03": "Mar",
-    "04": "Apr",
-    "05": "May",
-    "06": "Jun",
-    "07": "Jul",
-    "08": "Aug",
-    "09": "Sep",
-    "10": "Oct",
-    "11": "Nov",
-    "12": "Dec"
-  };
-  return month && months[month] ? `${months[month]} ${year}` : year;
-}
 
 export default function CvPage() {
   return (
@@ -131,58 +113,7 @@ export default function CvPage() {
 
           <section className="cv-section" id="cv-publications">
             <h2>Publications &amp; Academic Research</h2>
-            {cvPublications.map((pub) => {
-              const venueDetail = [
-                pub.venue,
-                pub.volume ? `Vol. ${pub.volume}` : null,
-                pub.issue ? `No. ${pub.issue}` : null,
-                pub.pages ? `pp. ${pub.pages}` : null,
-                pub.issn ? pub.issn : null
-              ]
-                .filter(Boolean)
-                .join(" · ");
-              const primaryLink = pub.links[0];
-
-              return (
-                <div className="cv-entry cv-pub" key={pub.id}>
-                  <div className="cv-row">
-                    <h3 className="cv-subhead">{pub.title}</h3>
-                    <span className="cv-period">{formatPublicationDate(pub.date)}</span>
-                  </div>
-                  <p className="cv-pub-authors">
-                    {pub.authors.map((author, index) => (
-                      <span key={author.name}>
-                        {author.isOwner ? <strong>{author.name}</strong> : author.name}
-                        {index < pub.authors.length - 1 ? ", " : ""}
-                      </span>
-                    ))}
-                  </p>
-                  <p className="cv-pub-venue">{venueDetail}</p>
-                  <div className="cv-pub-links">
-                    {pub.doi ? (
-                      <span className="cv-pub-doi">DOI: {pub.doi}</span>
-                    ) : null}
-                    {primaryLink ? (
-                      <a
-                        href={primaryLink.url}
-                        rel="noopener noreferrer"
-                        target="_blank"
-                      >
-                        {primaryLink.label} ↗
-                      </a>
-                    ) : null}
-                    {pub.relatedProjectSlug ? (
-                      <Link
-                        className="no-print"
-                        href={`/project/${pub.relatedProjectSlug}`}
-                      >
-                        Case Study →
-                      </Link>
-                    ) : null}
-                  </div>
-                </div>
-              );
-            })}
+            <CvPublicationsList items={cvPublications} />
           </section>
 
           <section className="cv-section" id="cv-organization">

@@ -12,6 +12,10 @@ import {
   type Publication,
   type PublicationFilter
 } from "@/lib/publications";
+import {
+  formatCitationSourceTooltip,
+  usePublicationMetrics
+} from "@/lib/use-publication-metrics";
 
 type CopyFormat = "bibtex" | "apa";
 
@@ -25,6 +29,7 @@ export function PublicationsSection({
   const [filter, setFilter] = useState<PublicationFilter>("all");
   const [copied, setCopied] = useState<{ id: string; format: CopyFormat } | null>(null);
   const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const { metrics, trackClick } = usePublicationMetrics();
 
   useEffect(() => {
     return () => {
@@ -88,6 +93,31 @@ export function PublicationsSection({
           </nav>
         </div>
 
+        <div className="pub-summary-bar" aria-label="Ringkasan metrik publikasi">
+          <div className="pub-summary-stat">
+            <span className="pub-summary-value">{metrics.totals.publications}</span>
+            <span className="pub-summary-label">Total Publikasi</span>
+          </div>
+          <div className="pub-summary-stat">
+            <span className="pub-summary-value">{metrics.totals.citations}</span>
+            <span className="pub-summary-label">Total Sitasi Terindeks</span>
+          </div>
+          <div className="pub-summary-stat">
+            <span className="pub-summary-value">
+              {metrics.totals.portfolioClicks}
+            </span>
+            <span className="pub-summary-label">
+              Kunjungan via Portfolio
+              {metrics.totals.uniqueReaders > 0 ? (
+                <span className="pub-summary-sub">
+                  {" "}
+                  ({metrics.totals.uniqueReaders} pembaca unik)
+                </span>
+              ) : null}
+            </span>
+          </div>
+        </div>
+
         <div
           className="filters pub-filters"
           role="group"
@@ -123,6 +153,11 @@ export function PublicationsSection({
             ]
               .filter(Boolean)
               .join(" · ");
+            const itemMetrics = metrics.items[pub.id];
+            const citationCount = itemMetrics?.citations ?? 0;
+            const portfolioClicks = itemMetrics?.portfolioClicks ?? 0;
+            const uniqueReaders = itemMetrics?.uniqueReaders ?? 0;
+            const ojsDownloads = itemMetrics?.ojsDownloads ?? null;
 
             return (
               <article className="pub-card" key={pub.id}>
@@ -161,6 +196,33 @@ export function PublicationsSection({
 
                 <p className="pub-summary">{pub.summary}</p>
 
+                <div className="pub-metrics" aria-label="Metrik artikel">
+                  <span
+                    className="pub-metric-chip"
+                    title={formatCitationSourceTooltip(itemMetrics?.sources)}
+                  >
+                    <strong>{citationCount}</strong> Sitasi
+                  </span>
+                  <span
+                    className="pub-metric-chip"
+                    title={
+                      uniqueReaders > 0
+                        ? `${uniqueReaders} pembaca unik harian · ${portfolioClicks} total klik via portfolio`
+                        : "Jumlah pembaca yang membuka artikel ini dari portfolio"
+                    }
+                  >
+                    <strong>{portfolioClicks}</strong> Kunjungan
+                  </span>
+                  {typeof ojsDownloads === "number" && ojsDownloads > 0 ? (
+                    <span
+                      className="pub-metric-chip pub-metric-chip--accent"
+                      title="Statistik unduhan publik dari halaman OJS jurnal"
+                    >
+                      <strong>{ojsDownloads}</strong> Unduhan OJS
+                    </span>
+                  ) : null}
+                </div>
+
                 <div className="pub-actions">
                   <div className="pub-links">
                     {pub.links.map((link) => (
@@ -168,6 +230,7 @@ export function PublicationsSection({
                         className="pub-link"
                         href={link.url}
                         key={link.url}
+                        onClick={() => trackClick(pub.id)}
                         rel="noopener noreferrer"
                         target="_blank"
                       >
@@ -219,6 +282,12 @@ export function PublicationsSection({
         {visible.length === 0 ? (
           <p className="pub-empty">Belum ada karya untuk kategori ini.</p>
         ) : null}
+
+        <p className="pub-metrics-note">
+          Sitasi disinkronkan otomatis dari OpenAlex, Crossref, &amp; Semantic Scholar;
+          kunjungan mencatat pembaca yang membuka artikel melalui situs ini
+          (deduplikasi harian tanpa menyimpan alamat IP).
+        </p>
       </div>
     </section>
   );

@@ -1,0 +1,50 @@
+{
+  "updatedAt": "2026-12-28T02:31:58.730Z",
+  "items": {
+    "jacost-2026-yolo11s": {
+      "citations": 0,
+      "ojsDownloads": null,
+      "sources": {
+        "openalex": 0,
+        "crossref": 0,
+        "semanticScholar": null
+      }
+    },
+    "resti-2026-wongoji-quantum-htr": {
+      "citations": 0,
+      "ojsDownloads": null,
+      "sources": {
+        "openalex": 0,
+        "crossref": 0,
+        "semanticScholar": null
+      }
+    },
+    "djtechno-2026-quantum-kernel-credit": {
+      "citations": 0,
+      "ojsDownloads": null,
+      "sources": {
+        "openalex": null,
+        "crossref": null,
+        "semanticScholar": null
+      }
+    },
+    "abdima-2026-surat-desa-mekarjaya": {
+      "citations": 0,
+      "ojsDownloads": null,
+      "sources": {
+        "openalex": null,
+        "crossref": null,
+        "semanticScholar": null
+      }
+    },
+    "thesis-2026-quantum-hangeul-htr": {
+      "citations": 0,
+      "ojsDownloads": null,
+      "sources": {
+        "openalex": null,
+        "crossref": null,
+        "semanticScholar": null
+      }
+    }
+  }
+}

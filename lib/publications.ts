@@ -35,6 +35,7 @@ export interface Publication {
   issn?: string;
   doi?: string;
   doiActive?: boolean;
+  ojsStatsUrl?: string;
   summary: string;
   relatedProjectSlug?: string;
   links: PublicationLink[];
@@ -116,6 +117,7 @@ export const publications: Publication[] = [
     issn: "E-ISSN 2580-0760",
     doi: "10.29207/resti.v10i6.7827",
     doiActive: true,
+    ojsStatsUrl: "https://jurnal.iaii.or.id/index.php/RESTI/article/view/7827",
     relatedProjectSlug: "quantum-htr",
     summary:
       "Pengenalan tulisan tangan aksara Hangeul pada kisi kertas Wongoji berbasis web menggunakan ekstraktor fitur klasik dan sirkuit kuantum variasional (hybrid quantum-classical).",
@@ -235,6 +237,10 @@ export const publications: Publication[] = [
 
 export const latestPublications: Publication[] = [...publications].sort((a, b) =>
   b.date.localeCompare(a.date)
+);
+
+export const PUBLICATION_IDS: ReadonlySet<string> = new Set(
+  publications.map((pub) => pub.id)
 );
 
 function escapeBibtex(value: string): string {
