@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-28T02:31:58.730Z",
+  "updatedAt": "2026-12-30T09:23:28.449Z",
   "items": {
     "jacost-2026-yolo11s": {
       "citations": 0,
@@ -23,8 +23,8 @@
       "citations": 0,
       "ojsDownloads": null,
       "sources": {
-        "openalex": null,
-        "crossref": null,
+        "openalex": 0,
+        "crossref": 0,
         "semanticScholar": null
       }
     },
