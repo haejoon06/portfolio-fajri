@@ -24,14 +24,28 @@ export function CvToolbar() {
         <div className="cv-actions">
           <a
             className="btn btn-primary cv-action-btn"
-            download="CV_Fajri_Yanuar_Shiddiq_Juanda_2026.pdf"
-            href="/downloads/CV_Fajri_Yanuar_Shiddiq_Juanda.pdf"
+            download="CV_Fajri_Yanuar_FullStack_AI_Engineer_2027.pdf"
+            href="/downloads/CV_Fajri_Yanuar_FullStack_AI_Engineer.pdf"
           >
-            Download PDF
+            PDF (AI &amp; Full-Stack · 2p)
           </a>
           <a
             className="btn btn-ghost cv-action-btn"
-            download="CV_Fajri_Yanuar_Shiddiq_Juanda_2026.docx"
+            download="CV_Fajri_Yanuar_FullStack_SaaS_ERP_Engineer_2027.pdf"
+            href="/downloads/CV_Fajri_Yanuar_FullStack_SaaS_ERP_Engineer.pdf"
+          >
+            PDF (SaaS &amp; ERP · 2p)
+          </a>
+          <a
+            className="btn btn-ghost cv-action-btn"
+            download="CV_Fajri_Yanuar_Shiddiq_Juanda_2027.pdf"
+            href="/downloads/CV_Fajri_Yanuar_Shiddiq_Juanda.pdf"
+          >
+            Full CV (PDF)
+          </a>
+          <a
+            className="btn btn-ghost cv-action-btn"
+            download="CV_Fajri_Yanuar_Shiddiq_Juanda_2027.docx"
             href="/downloads/CV_Fajri_Yanuar_Shiddiq_Juanda.docx"
           >
             DOCX
@@ -41,7 +55,7 @@ export function CvToolbar() {
             onClick={() => window.print()}
             type="button"
           >
-            Print / Save PDF
+            Print
           </button>
         </div>
       </div>

@@ -242,12 +242,19 @@ export default function HomePage() {
         <div className="container panel">
           <h2>Kontak &amp; Profil Akademik</h2>
           <p className="text-muted">
-            Terbuka untuk kolaborasi pengembangan perangkat lunak, proyek internal tim, konsultasi
-            teknis, maupun kolaborasi riset dan publikasi ilmiah.
+            Terbuka untuk peran global remote engineering (APAC, US/EU, Korea Selatan),
+            arsitektur produk SaaS &amp; Applied AI, konsultasi teknis, maupun kolaborasi riset
+            dan publikasi ilmiah.
           </p>
           <div className="hero-cta">
-            <a className="btn btn-primary" href={profile.contact.whatsapp} rel="noopener noreferrer" target="_blank">
-              Chat WhatsApp
+            <a className="btn btn-primary" href={`mailto:${profile.contact.email}`}>
+              Email Direct
+            </a>
+            <Link className="btn btn-ghost" href="/cv">
+              Download / Web CV
+            </Link>
+            <a className="btn btn-ghost" href={profile.contact.whatsapp} rel="noopener noreferrer" target="_blank">
+              WhatsApp
             </a>
             <a className="btn btn-ghost" href={profile.contact.orcid} rel="noopener noreferrer" target="_blank">
               ORCID

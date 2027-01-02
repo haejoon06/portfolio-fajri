@@ -52,10 +52,14 @@ export const cvPublications: Publication[] = latestPublications;
 export const cvData = {
   profile: {
     name: "Fajri Yanuar Shiddiq Juanda",
-    headline: "Full Stack Developer • AI & Quantum ML Researcher",
+    headline: "Full-Stack & Applied AI Engineer • Founding Tech Lead • Quantum ML Researcher",
     portfolioUrl: "https://portfolio-fajri.vercel.app"
   },
   contacts: [
+    {
+      label: "Location",
+      text: "Greater Jakarta / Karawang, Indonesia (UTC+7 · Global Remote / Open to Relocation)"
+    },
     {
       label: "Email",
       text: "fajriyanuar1@gmail.com",
@@ -63,7 +67,7 @@ export const cvData = {
     },
     {
       label: "Phone",
-      text: "085217861296",
+      text: "+62 852-1786-1296",
       href: "tel:+6285217861296"
     },
     {
@@ -93,57 +97,65 @@ export const cvData = {
     }
   ] satisfies CvContactLink[],
   summary:
-    "Bachelor of Informatics Engineering graduate with a GPA of 3.94 and hands-on experience building and deploying real-world systems across full-stack web development, mobile applications, ERP, AI/ML integration, and IoT monitoring, alongside peer-reviewed research in Hybrid Quantum-Classical Computing, Quantum Machine Learning, and Computer Vision. Experienced in developing enterprise-scale web applications, designing system architecture, and implementing data-driven solutions for operational and business needs. Proven ability to work across domains including enterprise supplier systems, clinical ERP, industrial IoT monitoring, sentiment analysis engines, autonomous AI simulations, and quantum-enhanced recognition/scoring pipelines. Strong focus on practical problem solving, system efficiency, and end-to-end implementation.",
+    "Bachelor of Informatics Engineering graduate (GPA 3.94/4.00) and Founding Technical Lead / Full-Stack AI Engineer with hands-on production experience architecting 20+ end-to-end software systems across multi-tenant SaaS ERP, multi-branch Healthcare ERP, autonomous multi-agent LLM platforms, and industrial enterprise portals. Author and co-author of 4 peer-reviewed journal articles (2026) spanning Hybrid Quantum-Classical Machine Learning, Computer Vision (YOLO11s), and Korean Hangeul Handwritten Text Recognition. Strong production command of Next.js, TypeScript, React, Python (FastAPI, Django, PyTorch, PennyLane), Laravel, Go, PostgreSQL, and Docker, combined with professional working proficiency in English and Korean (Upper-Intermediate).",
   skills: [
     {
-      category: "Software Development",
+      category: "Full-Stack & Mobile Engineering",
       bullets: [
-        "Laravel, Next.js, Nuxt.js, CodeIgniter 4, Django, PHP, JavaScript, TypeScript, Python, Go",
+        "TypeScript, JavaScript, Python, PHP, Go — Next.js (App Router), React, FastAPI, Django, Laravel, Nuxt.js, CodeIgniter 4",
         "Flutter and Ionic for cross-platform mobile application development",
-        "REST API development, API integration, MVC, OOP, and feature implementation"
+        "RESTful APIs, WebSockets (Socket.io), Multi-Tenant SaaS, Role-Based Access Control (RBAC), and Audit Logging"
       ]
     },
     {
-      category: "Systems & Infrastructure",
+      category: "Applied AI, LLM & Quantum Machine Learning",
       bullets: [
-        "Google Cloud Platform (GCP), Docker, CyberPanel, Vercel, deployment workflows",
-        "MQTT protocol and IoT sensor integration using ESP32/ESP8266",
-        "System analysis and design, including ERD, use case, and workflow modeling"
+        "Multi-Agent LLM Architectures, Asynchronous Cognitive Loops, Structured Tool/API Orchestration (FastAPI, Socket.io, Zustand)",
+        "PyTorch, Computer Vision (YOLO11s, OpenCV, Handwritten Text Recognition), and NLP (RoBERTa Sentiment Classification)",
+        "Tabular & Credit-Risk ML (XGBoost, LightGBM, CatBoost, Probability Calibration) and Hybrid Quantum-Classical ML (PennyLane, Variational Quantum Circuits, Quantum Kernel SVC)"
       ]
     },
     {
-      category: "Data, AI & Quantum Computing",
+      category: "Cloud, Databases & Infrastructure",
       bullets: [
-        "Quantum Machine Learning (PennyLane, Variational Quantum Circuits, Quantum Kernel SVC) and PyTorch",
-        "Machine Learning (XGBoost, LightGBM, CatBoost, Random Forest), NLP with RoBERTa, Computer Vision (YOLO11s), Handwritten Text Recognition, and Deep Learning",
-        "Sentiment analysis, credit risk calibration, data processing, dashboarding, reporting, and data visualization",
-        "LLM agent architecture using Socket.io, Zustand, FastAPI, and asynchronous cognitive processing"
+        "PostgreSQL (Neon Serverless), MySQL, Microsoft SQL Server",
+        "Docker, Google Cloud Platform (GCP), Vercel, GitHub Actions CI/CD, Linux/CyberPanel",
+        "IoT Telemetry (MQTT, ESP32/ESP8266) and Vercel Custom Metrics / Production Observability"
       ]
     },
     {
-      category: "Database & Tools",
+      category: "Architecture & Product Delivery",
       bullets: [
-        "MySQL, PostgreSQL, Microsoft SQL Server",
-        "Git, GitHub, Postman, Figma, Draw.io, Docker, Visual Studio Code, Antigravity",
-        "Microsoft Azure AI and Power BI"
+        "System Analysis & Design (ERD, Use Case, Workflow Modeling), Figma UI/UX, Draw.io, Power BI, Microsoft Azure AI",
+        "Git/GitHub Team Workflows, Postman API Verification, and Agile End-to-End Delivery"
       ]
     },
     {
       category: "Languages",
       bullets: [
-        "Indonesian (Native), English (Upper Intermediate), Korean (Upper Intermediate), Japanese (Upper Beginner)"
+        "Indonesian (Native), English (Upper-Intermediate / Professional Working), Korean (Upper-Intermediate · TOPIK II / Hangeul HTR Research), Japanese (Upper-Beginner)"
       ]
     }
   ] satisfies CvSkillGroup[],
   workExperience: [
     {
+      title: "Founding Engineer & Technical Lead (CTO) | Omnia Digital | Remote",
+      period: "Jul 2026 - Present",
+      bullets: [
+        "Architected and led end-to-end full-stack engineering of Omnia (omniadigital.id), a multi-industry SaaS ERP and business operating system spanning 32+ production views across F&B, retail, and healthcare workspaces using Next.js, React, and TypeScript.",
+        "Engineered modular multi-branch Point of Sale (POS), real-time cross-branch inventory synchronization, HRIS (digital attendance, automated payroll calculation, leave approvals), omnichannel reservation/queueing flows, and consolidated executive analytics.",
+        "Delivered partner commerce ecosystems including the PT Amarta Referral & Partner Commerce Platform (amarta-demo.omniadigital.id), implementing QRIS checkout workflows, partner attribution windows, conversion tracking, and automated commission payouts.",
+        "Established role-based access control (RBAC), modular frontend architecture, and cloud deployment standards enabling rapid multi-tenant customization across client verticals."
+      ]
+    },
+    {
       title: "Full Stack Developer | Klinik Permata Adinda | Remote / Flexible",
       period: "May 2026 - Present",
       bullets: [
-        "Develop and maintain a multi-branch clinical ERP system to digitize operations across clinical and administrative departments.",
-        "Build modules for patient registration, medical records, pharmacy, POS/cashier, finance, HRD, marketing, branch management, role-based access, audit logs, and data export.",
-        "Design database structures, data relationships, form validation, dashboards, search, filtering, and business workflows to centralize operational data.",
-        "Handle remote/flexible development work focused on feature updates, maintenance, bug fixing, and user-driven operational requirements."
+        "Architected, developed, and maintained a multi-branch clinical ERP system integrating 10+ core clinical and back-office modules to digitize daily operations across branches.",
+        "Built end-to-end modules for patient registration, electronic medical records (EMR), pharmacy inventory, POS/cashier, finance, HRD, marketing, branch management, RBAC, compliance audit logs, and operational reporting.",
+        "Designed relational database schemas, validation pipelines, dashboards, search/filtering workflows, and data export engines to centralize clinical and administrative data.",
+        "Owned continuous remote production delivery including feature iterations, performance tuning, bug resolution, and stakeholder-driven operational enhancements."
       ]
     },
     {
@@ -211,6 +223,15 @@ export const cvData = {
     }
   ] satisfies CvOrganization[],
   featuredProjects: [
+    {
+      title:
+        "Omnia - Multi-Industry SaaS ERP & Business Operating System (Next.js, React, TypeScript, Multi-Tenant SaaS)",
+      slug: "omnia",
+      bullets: [
+        "Architected an all-in-one multi-industry SaaS ERP spanning 32+ production views connecting product site, solution catalog, and workspace portals for F&B, retail, and healthcare.",
+        "Implemented multi-branch POS, real-time cross-branch stock tracking, HRIS (attendance, payroll, leave approvals), omnichannel reservations, and consolidated executive analytics under unified RBAC."
+      ]
+    },
     {
       title:
         "ERP Klinik Permata Adinda - Multi-Branch Clinical ERP System (Laravel, MySQL, REST API, ERP, Dashboard)",

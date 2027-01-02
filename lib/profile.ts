@@ -45,7 +45,7 @@ export const academicProfiles: AcademicProfileLink[] = [
 export const profile = {
   name: "Fajri Yanuar Shiddiq Juanda",
   brandShort: "Fajri Yanuar",
-  role: "Full Stack & Mobile Developer • AI & Quantum ML Researcher",
+  role: "Full-Stack & Applied AI Engineer • Founding Tech Lead • Quantum ML Researcher",
   siteUrl: "https://portfolio-fajri.vercel.app",
   affiliation: "Universitas Buana Perjuangan Karawang",
   summary:
@@ -82,7 +82,7 @@ export type TeamMember = {
 export const teamMembers: TeamMember[] = [
   {
     name: "Fajri Yanuar Shiddiq Juanda",
-    role: "Full Stack & Mobile Developer • AI & Quantum ML Researcher",
+    role: "Full-Stack & Applied AI Engineer • Founding Tech Lead • Quantum ML Researcher",
     linkedin: "https://linkedin.com/in/fajri-yanuar-shiddiq-juanda-3054502b8",
     github: "https://github.com/fajrijuanda",
     githubResearch: "https://github.com/haejoon06",
@@ -109,6 +109,13 @@ export const education = [
 ];
 
 export const experiences = [
+  {
+    company: "Omnia Digital",
+    role: "Founding Engineer & Technical Lead (CTO) · Remote",
+    period: "Jul 2026 - Present",
+    summary:
+      "Memimpin arsitektur end-to-end platform SaaS ERP multi-industri Omnia (32+ modul/view POS, inventaris lintas cabang, HRIS/payroll, reservasi omnichannel, analitik) serta ekosistem referral commerce PT Amarta berbasis Next.js, React, dan TypeScript."
+  },
   {
     company: "Klinik Permata Adinda",
     role: "Full Stack Developer (Remote / Flexible)",
@@ -145,7 +152,14 @@ export const skills = {
     "CodeIgniter",
     "Figma"
   ],
-  devops: [],
+  devops: [
+    "TypeScript",
+    "FastAPI",
+    "PostgreSQL (Neon)",
+    "Docker",
+    "GCP",
+    "GitHub Actions"
+  ],
   data: [
     "Python (PyTorch & PennyLane)",
     "Quantum Machine Learning",
